@@ -1,12 +1,12 @@
 # 《小溪游鱼》Unity 原型
 
-一条小鱼在河道/水底游过五段剧情的 3D 漫游原型。PC 键鼠直接可玩；工程已预留 OpenXR / PICO 接入。
+一条小鱼在河道/水底游过五段剧情的 3D 漫游原型。PC 键鼠 / 手柄直接可玩；Android（PICO）OpenXR 配置与 APK 已出包。参赛定位：**最佳沉浸内容创作**（Unity OpenXR SDK，全沉浸式体验）。
 
 ## 一、环境
 - Unity / 团结引擎：2022.3.62f3c1
 - 渲染管线：内置管线（Built-in），自定义 shader（`Assets/Art/Shaders`）
 - 输入：Input System 1.7.0（PC 键鼠 + 手柄），XR 走 OpenXR 直读手柄
-- 平台：Windows 编辑器 / 打包可直接运行；Android（PICO）OpenXR 配置已落盘，真机出包待连头显打包
+- 平台：Windows 编辑器 / 打包可直接运行；Android（PICO）OpenXR 配置已落盘，APK 已出包（真机实测待连头显）
 
 ## 二、打开工程
 1. Unity Hub 添加本文件夹 `E:\fish`，等待包解析完成。
@@ -83,7 +83,7 @@
 - 首次打包若报 "OpenXR Settings found in project but not yet loaded"，先执行一次 `AutoBuild.InitXRSettings` 生成 OpenXR 设置资产，再打包（已内置在 BuildWindows 流程中）。
 
 ## 五-B、Android（PICO）打包产物
-- 已出包：`Build\Android\RiverMinnow.apk`（约 40 MB，arm64-v8a，minSdk 26，包名 `com.student.riverminnow`，应用名「小溪游鱼 River Minnow」）。
+- 已出包：`Build\Android\RiverMinnow.apk`（约 42 MB，arm64-v8a，minSdk 26，包名 `com.student.riverminnow`，应用名「小溪游鱼 River Minnow」）。
 - 命令行打包：
   ```
   Unity.exe -batchmode -quit -projectPath E:\fish -executeMethod AutoBuild.BuildAndroid
@@ -113,12 +113,11 @@
 | Game | NpcTalk | 可对话 NPC / 支线迷途小鱼，靠近按 E 交谈、首次收入相册，标记支线进度 |
 | Game | GateRing | 光门与屏障 |
 | Game | HudController | 标题卡、目标、提示、收集 / 秘密 / 支线计数、成就面板与解锁提示、结局 UI |
-| Game | MRModeController | 沉浸水底 / MR 透显双模式切换：关后期与雾、隐藏背景物体、相机透明、反射调用 PICO 透显接口 |
 | Game | WorldPlan | 章节、光屑 / 溪声 / 秘密 / NPC / 迷途小鱼位置与文案、成就数据 |
 | Editor | WorldBuilder | 一键生成世界场景 |
 | Editor | SceneKit | 网格/材质/纹理落盘 |
 | Editor | SceneProof | 场景预览与自检 |
-| Editor | AutoBuild | 无头构建入口（初始化 XR / 打包 Windows） |
+| Editor | AutoBuild | 无头构建入口（初始化 XR / 打包 Windows 与 Android） |
 
 ## 七、接 PICO 一体机
 
@@ -167,10 +166,31 @@ PICO Space Program 2026 三条赛道与本工程的对应关系（依据官方�
 | 最佳 Unity 空间应用（Unity Spatial） | **PICO Unity SDK（`com.bytedance.pico.xr` + SpatialAdapter），仅支持 Unity 6000.0 / 6000.3** | 多窗口空间应用，嵌入简单 3D，由 SpatialEngine 统一渲染，MR 叠加 | **否**：本工程为 Unity 2022.3.62、Unity OpenXR 包、Unity 独立渲染的全沉浸 3D 漫游 |
 | 最佳沉浸内容创作 | Unity / Unreal OpenXR SDK，Unity 2022.3.15f1 及以上 | 全沉浸式体验、复杂 3D 场景 / 动画 / 粒子 | **是**：与本工程路线一致 |
 
-- **关键约束**：PICO Spatial 模式只支持 Unity 6000.0 / 6000.3；当前工程在 Unity 2022.3.62，**不能在本工程内直接切换**到 Unity Spatial 模式。
-- **若坚持 Unity 空间应用赛道**：需新建 Unity 6000.3 工程、导入 PICO SDK SpatialAdapter、搭建 Spatial 容器 / 多窗口 / 空间锚点 / MR，再把现有剧情与收集玩法精简迁移；需要 Unity 6 编辑器、SDK 与模拟器 / 真机验证。
-- **当前最省事路线**：保留本作品，按「沉浸内容创作」（OpenXR）赛道提交；现有 APK、10–15 分钟流程、收集 / NPC / 成就、图标与海报可直接使用。
+- **最终定位（已定）**：本作品按 **「最佳沉浸内容创作」（Unity / Unreal OpenXR SDK，全沉浸式体验）** 赛道提交。当前工程为 Unity 2022.3.62 + Unity OpenXR 包，全沉浸水底 3D 漫游，与该赛道技术要求一致。
+- **不投 Unity 空间应用赛道的原因**：PICO Spatial 模式只支持 Unity 6000.0 / 6000.3，且需 PICO SDK SpatialAdapter、由 SpatialEngine 统一渲染、多窗口空间应用形态；当前 2022.3 工程无法在本工程内直接切换到该模式。
+- **现有交付物可直接用于本赛道**：Android APK、10–15 分钟流程、光屑收集 / 隐藏秘密 / NPC 对话 / 支线 / 成就、第一/三人称、图标与海报。
 
 ## 八、备注
 - 网格、材质、纹理全部代码生成，落盘到 `Assets/Generated`，打包不会丢。
 - 当前为内置管线；若后续切 URP，需把自定义 shader 迁到 URP 版本。
+
+## 九、参赛提交清单（最佳沉浸内容创作 / OpenXR 赛道）
+
+### 已就绪
+- [x] 应用图标 `Assets/Generated/Textures/AppIcon_1024.png`（1024×1024，已挂 Android 图标槽）
+- [x] 宣传海报 `Publish/Poster_3x4.png`（3:4 竖版）
+- [x] 详情场景截图 `Assets/Proof/shot_01~06.png`（6 张）
+- [x] Android APK `Build/Android/RiverMinnow.apk`（arm64-v8a，已含新图标与 MR 控制器）
+- [x] Windows 可玩包 `Build/Windows/RiverMinnow.exe`（与当前工程一致）
+- [x] 本地 git 仓库已初始化并提交（远程待建）
+
+### 需手动完成
+- [ ] **GitHub 远程仓库**：新建仓库并推送本地提交；官网表单按 `https://github.com/{用户名}/{仓库名}` 填写；私有仓库需向 PICO 分享 Deploy Key。
+- [ ] **VibeLab 上传**：developer-cn.picoxr.com/vibelab/myapp 上传 APK；作品描述开头必须加「【PICO Space Program 参赛作品】」。
+- [ ] **官网表单**：spaceprogram-cn.picoxr.com 由组长填写手机号、作品名、GitHub 链接、是否已传 VibeLab。
+- [ ] **演示视频**：录一段完整流程（开场 → 收集 / 对话 / 秘密 → 结局），上传到 VibeLab / 表单。
+- [ ] **Release 签名**：当前 APK 为调试签名；正式提交若要求 Release Keystore，需生成并配置自定义签名后重出包。
+- [ ] **真机实测**：连 PICO 设备验证头显转向、手柄游动 / 加速 / 上下潜；必要时安装 PICO Unity Integration SDK 并挂 PICO Loader。
+
+### 关键时间
+- 作品提交截止：**12 月 19 日 09:00**；截止后锁定最终版本。
