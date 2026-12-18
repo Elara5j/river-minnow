@@ -1,6 +1,6 @@
-// PICO OpenXR 安卓目标清单占位：在 Unity 中安装 PICO OpenXR 插件后，
-// 由 PICO 插件自动合并；此处仅记录需要的权限与特性。
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.student.fishstream">
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PICO OpenXR 安卓目标清单：记录需要的权限与特性，Unity 构建时自动合并 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.student.riverminnow">
   <uses-permission android:name="android.permission.INTERNET" />
   <uses-feature android:name="android.hardware.vr.headset" android:required="true" />
   <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
