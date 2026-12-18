@@ -46,4 +46,3 @@
 ## 参赛信息
 - 仓库：https://github.com/Elara5j/river-minnow（main 分支）
 - 赛道：最佳沉浸内容创作（Unity OpenXR）
-- 提交截止：12 月 19 日 09:00
