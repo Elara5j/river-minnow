@@ -1,6 +1,6 @@
 # 小溪游鱼 River Minnow
 
-治愈系水底 3D 漫游原型：扮演小鱼溯溪五段溪流，收集光屑、探寻秘密、与特色小鱼对话，完成归队支线并解锁成就，完整流程约 10–15 分钟。参赛定位：**最佳沉浸内容创作**（Unity OpenXR，全沉浸式体验）。
+治愈系水底 3D 漫游原型：扮演小鱼溯溪五段溪流，收集光屑、探寻秘密、与特色小鱼对话，完成归队支线并解锁成就，完整流程约 10–15 分钟。参赛定位：**最佳沉浸内容创作**（OpenXR 全沉浸式体验）。
 
 ## 环境
 - Unity / 团结引擎 2022.3.62f3c1，内置管线，Input System 1.7.0
@@ -35,14 +35,14 @@
 
 ## 打包产物
 - Windows：`Build\Windows\RiverMinnow.exe`，整体拷走可运行。
-- Android（PICO）：`Build\Android\RiverMinnow.apk`，arm64-v8a，minSdk 26，Release 签名，包名 `com.student.riverminnow`。
+- Android（PICO）：`Build\Android\RiverMinnow.apk`，arm64-v8a，minSdk 26，Release 签名，包名 `com.student.riverminnow`；已复制一份到仓库 `releases/RiverMinnow_v1.0.0.apk` 供下载。
 - 命令行打包：`Unity.exe -batchmode -quit -projectPath E:\fish -executeMethod AutoBuild.BuildWindows`（或 `BuildAndroid`）。
 
 ## 其他
 - 另有沉浸 / MR 透显双模式，PC 按 M 预览切换；真机透显需支持彩色透视的 PICO 机型并安装 PICO SDK。
 - 网格、材质、纹理、音频均由代码程序化生成，落盘到 `Assets/Generated`，打包不会丢。
-- 提交素材在 `Publish\`：图标、16:9 海报、6 张 2K 截图、应用描述、填报备忘。
+- 提交素材在 `Publish\`：图标、16:9 海报、7 张 2K 截图、应用描述、填报备忘。
 
 ## 参赛信息
 - 仓库：https://github.com/Elara5j/river-minnow（main 分支）
-- 赛道：最佳沉浸内容创作（Unity OpenXR）
+- 赛道：最佳沉浸内容创作（OpenXR 全沉浸）

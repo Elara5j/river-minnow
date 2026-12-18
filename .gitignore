@@ -33,5 +33,9 @@ unity_build.log
 *.bak
 *.backup
 
+# ---- 发布目录 APK（参赛安装包，单独放行） ----
+!releases/
+!releases/*.apk
+
 # ---- 保留 ----
 # Assets/  Packages/  ProjectSettings/ 源码、资源、XR 清单及其 .meta 全部入库
