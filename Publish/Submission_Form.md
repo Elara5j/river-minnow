@@ -6,7 +6,7 @@
 2. 仓库建好后把地址发我，我在本机配 remote 并推送（推送时会弹浏览器登录授权）。
 3. 推送完成后，VibeLab 填写：
    - 仓库地址：`https://github.com/{用户名}/{仓库名}`
-   - 完整 Commit ID：`01ec1fac78a5fb9d010241158a82eb4516fd7125`（推送后若有新提交，以最新 `git rev-parse HEAD` 为准）
+   - 完整 Commit ID：`b9a3125a6e1a91d215de5b35814c73199beabd97`（推送后若有新提交，以最新 `git rev-parse HEAD` 为准）
 
 > 私有仓库需在仓库 Settings → Deploy keys 粘贴平台提供的公钥；建议直接用公开仓库，省去这一步。
 
