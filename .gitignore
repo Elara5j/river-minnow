@@ -1,0 +1,35 @@
+# ---- Unity 构建缓存（不入库） ----
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# ---- IDE / 工程生成文件 ----
+.vs/
+.idea/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.mdb
+.gradle/
+*.apk
+*.aab
+
+# ---- 项目残留 / 日志 / 旧脚本 ----
+_LegacyScripts/
+Screens/
+unity_build.log
+*.log
+
+# ---- 保留 ----
+# Assets/  Packages/  ProjectSettings/ 源码、资源、XR 清单及其 .meta 全部入库

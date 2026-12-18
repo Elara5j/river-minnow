@@ -1,0 +1,129 @@
+# 《小溪游鱼》Unity 原型
+
+一条小鱼在河道/水底游过五段剧情的 3D 漫游原型。PC 键鼠直接可玩；工程已预留 OpenXR / PICO 接入。
+
+## 一、环境
+- Unity / 团结引擎：2022.3.62f3c1
+- 渲染管线：内置管线（Built-in），自定义 shader（`Assets/Art/Shaders`）
+- 输入：Input System 1.7.0（PC 键鼠 + 手柄），XR 走 OpenXR 直读手柄
+- 平台：Windows 编辑器 / 打包可直接运行；Android（PICO）OpenXR 配置已落盘，真机出包待连头显打包
+
+## 二、打开工程
+1. Unity Hub 添加本文件夹 `E:\fish`，等待包解析完成。
+2. 顶部菜单 **Fish → ① 生成完整世界场景**，自动搭建 `Assets/Scenes/Main.unity` 并加入构建设置。
+3. 点 **▶ Play** 即可在电脑上玩；也可用 **Fish → ② 打开主场景** 直接打开。
+4. **Fish → ④ 拍摄场景预览**：沿河道拍 5 张截图到 `Assets/Proof`，用于核对地形、道具、光照、着色器。
+
+## 三、PC 键鼠操作
+
+| 操作 | 按键 |
+|---|---|
+| 前进 / 后退 | W / S（或 ↑ / ↓） |
+| 左移 / 右移 | A / D（或 ← / →） |
+| 上浮 | 空格 |
+| 下潜 | C 或左 Ctrl |
+| 加速 | 左 Shift |
+| 第一 / 第三人称切换 | V |
+| 与 NPC 小鱼对话 | E（手柄西键） |
+| 记忆相册 / 成就面板 | Tab 循环切换（相册 → 成就 → 关闭） |
+| 转向 | 鼠标移动（Esc 释放光标，左键重新锁定） |
+| 手柄 | 左摇杆移动 / 右摇杆视角 / A 上浮 / B 下潜 / RT 加速 / Y 对话 |
+
+> **第一 / 第三人称按 V 切换**，两种视角明确区分：
+> - **第三人称**：相机在鱼身后上方跟随，能看到自己鱼身摆尾；视场角较窄（62°），碰撞时相机自动拉近。
+> - **第一人称**：视点贴到鱼头前方的鱼眼位置，鱼身模型完全隐藏，视场角更宽（68°），更贴近沉浸游动；冲刺时两种视角视场角都会略微扩大。
+> - 右下角持续显示当前视角模式；切换时相机平滑过渡，不会硬跳。
+
+### 鱼身动画
+- 玩家鱼与背景鱼群都带无骨骼摆尾动画：顶点叠加正弦波，越靠尾部摆幅越大。
+- 摆尾节奏跟随游速：游得越快尾巴摇得越快、摆幅略增；静止时是轻柔的呼吸式摆动。
+
+## 四、剧情流程
+五章共 **35 片光屑**（每章 7 片）、五道光门；另含 **20 处溪声（支线旁白）**、**15 个隐藏秘密**、**5 条剧情 NPC + 3 只支线迷途小鱼**，共 **9 项成就**：
+
+1. **溪源 · 初醒**（7 片）
+2. **石涧 · 逆流**（7 片）
+3. **深潭 · 微光**（7 片，水母灯影）
+4. **沉木 · 旧梦**（7 片）
+5. **汇流 · 归海**（7 片，抵达河口结局）
+
+- 每章集齐光屑后对应光门开启，穿门进入下一章；第五章抵达河口播放结局。
+- **溪声**：散布两岸的光点，游近触发一句旁白并收入相册，不卡章节推进。
+- **隐藏秘密**：藏在两岸死角、贴近河床的贝壳 / 海星，需要主动绕过去找；捡到计入秘密相册，不计入主线开门。
+- **剧情 NPC 小鱼**：每章沿途一条，外形比普通鱼群更大、体色更特别并带头顶暖金光环；靠近后按 **E**（手柄西键）与其对话，首次交谈收入相册。
+- **支线 · 迷途小鱼归队**：第 2~4 章两岸偏下藏着 3 只与鱼群走散的小鱼（青绿色光环），游近按 E 对话；找齐 3 只解锁支线成就「迷途归队」。右上 HUD 显示「迷途小鱼 x/3」进度。
+- **成就**：随章节推进、光屑 / 秘密 / 支线收集度、结局自动解锁，顶部弹出提示；按 **Tab** 在记忆相册 ↔ 成就面板 ↔ 关闭之间循环切换。
+- 完整流程正常节奏约 **10–15 分钟**，冲刺可更快。
+- 河道范围：Z 从 -22 到 250，河宽由溪源约 9.5 米放宽到河口约 25 米。
+
+### 成就清单
+| 成就 | 解锁条件 |
+|---|---|
+| 初入溪流 | 穿过第一章 |
+| 石涧穿行 | 穿过第二章 |
+| 深潭微光 | 穿过第三章 |
+| 沉木往事 | 穿过第四章 |
+| 汇入大水 | 看完结局 |
+| 拾贝者 | 捡到 5 个隐藏秘密 |
+| 秘密收藏家 | 捡齐全部 15 个隐藏秘密 |
+| 光屑集齐者 | 捡齐全部 35 片光屑 |
+| 迷途归队 | 找到 3 只迷路的小鱼 |
+
+### 场景装饰（程序化生成）
+- **水草三类形态**：长条海带、丛生蓬草、宽圆叶水草；配色含深绿、嫩绿、黄绿、墨绿、紫红藻、青蓝六种，按章节随机混合。
+- **鱼种 8 种**：银白修长、青蓝扁宽、橙红圆胖、橄榄绿、粉紫斑点、灰蓝等，体型分标准/修长/圆胖/扁宽，花纹分条纹/斑点/纯色；鱼群内混色混体型，另有零星巡游大鱼点缀层次。
+- 岩石、水草、珊瑚、贝壳、海星全部贴合河床高度摆放；大型岩石与高草避让河心主游道，两岸加密，避免挡住行进路线。
+
+## 五、PC 打包产物
+- 已验证可运行：`Build\Windows\RiverMinnow.exe`（同目录含 UnityPlayer.dll 与数据目录，整体拷走即可）。
+- 命令行打包：
+  ```
+  Unity.exe -batchmode -quit -projectPath E:\fish -executeMethod AutoBuild.BuildWindows
+  ```
+- 首次打包若报 "OpenXR Settings found in project but not yet loaded"，先执行一次 `AutoBuild.InitXRSettings` 生成 OpenXR 设置资产，再打包（已内置在 BuildWindows 流程中）。
+
+## 六、脚本结构
+| 目录 | 脚本 | 作用 |
+|---|---|---|
+| Art | MeshForge | 程序化生成地形/鱼/水草/岩石/光门等网格 |
+| Art | RiverProfile | 河床高度、河宽、水流、边界 |
+| Art | SwimmingFish | 无骨骼摆尾动画，节奏与幅度跟随游速 |
+| Audio | AudioDirector | BGM / 环境音调度 |
+| Audio | AudioSynth | 纯代码合成音频，无外部音频文件 |
+| Fx | CausticsDrift / LightShaftDrift / MoteField | 焦散、光柱、微粒 |
+| Fx | JellyDrift / SchoolWander | 水母、背景鱼群 |
+| Fx | UnderwaterPostFX | 水面波纹 + 暗角后处理 |
+| Game | FishPlayer | 游动、转向、上下潜、体力、键鼠/手柄/XR 输入 |
+| Game | CameraRig | 第一/第三人称相机：第三人称后上方跟随（碰撞拉近）、第一人称鱼眼前置视点，FOV 与模型显隐切换 |
+| Game | ChapterDirector | 章节推进、光屑/秘密/NPC 接线、成就判定、开门、结局 |
+| Game | MemoryShard | 可拾取光屑 |
+| Game | StreamWhisper | 溪声支线旁白气泡，靠近触发、不计入收集 |
+| Game | SecretFind | 隐藏秘密拾取（贝壳 / 海星），计入秘密相册 |
+| Game | NpcTalk | 可对话 NPC / 支线迷途小鱼，靠近按 E 交谈、首次收入相册，标记支线进度 |
+| Game | GateRing | 光门与屏障 |
+| Game | HudController | 标题卡、目标、提示、收集 / 秘密 / 支线计数、成就面板与解锁提示、结局 UI |
+| Game | WorldPlan | 章节、光屑 / 溪声 / 秘密 / NPC / 迷途小鱼位置与文案、成就数据 |
+| Editor | WorldBuilder | 一键生成世界场景 |
+| Editor | SceneKit | 网格/材质/纹理落盘 |
+| Editor | SceneProof | 场景预览与自检 |
+| Editor | AutoBuild | 无头构建入口（初始化 XR / 打包 Windows） |
+
+## 七、接 PICO 一体机
+
+### 已自动配置（`Assets/XR/`，菜单 Fish → ⑦ 配置 PICO / OpenXR）
+- **Loader 注册**：Standalone 与 Android 两个平台都注册了 `OpenXRLoader`（`XRGeneralSettingsPerBuildTarget.asset`）。
+- **Android 交互配置**：已启用 Oculus Touch 兼容 Profile、Khronos Simple Controller Profile、手部追踪子系统（`OpenXR Package Settings.asset`）。
+- **Android PlayerSettings**：包名 `com.student.riverminnow`、Min SDK 26、ARM64、IL2CPP、后台运行。
+- **手柄输入**：`FishPlayer.ReadXRMove` 读取左右手设备——左手柄摇杆游动，扳机加速，A 上浮 / B 下潜；视角由头显转向决定。PC 键鼠与手柄路径为独立分支，未改动。
+
+### 真机出包剩余步骤（需在 Unity 编辑器内完成）
+1. 切平台到 **Android**：File → Build Settings → Android → Switch Platform（首次需装 Android 模块与 NDK/JDK）。
+2. 头显开启开发者模式、USB 连电脑，File → Build Settings → Build，生成 APK 安装到 PICO 4 / 4E。
+3. 真机实测：头显转向、左手柄游动/加速/上下潜是否正常；若 Oculus Touch 兼容 Profile 识别不到手柄，再安装 PICO Unity Integration SDK 并在 XR Plug-in Management 里挂 PICO Loader。
+4. 裸手追踪：已引入 `com.unity.xr.hands`，真机需在手部追踪骨架里挂手部交互组件。
+
+> 说明：当前为最简 XR 方案——相机直接挂在玩家鱼身上，头显追踪由 OpenXR 应用；未搭建标准 XRI 左右手手柄模型，输入走 `InputDevices` 直读，不依赖 XRI 交互层。
+
+## 八、备注
+- 网格、材质、纹理全部代码生成，落盘到 `Assets/Generated`，打包不会丢。
+- 当前为内置管线；若后续切 URP，需把自定义 shader 迁到 URP 版本。

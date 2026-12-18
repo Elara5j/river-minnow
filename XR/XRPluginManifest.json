@@ -1,0 +1,14 @@
+// XR 插件清单：PICO 设备通过 OpenXR 插件接入。
+// 本文件由 Unity XR 管理插件在编辑器中读取，打包 Android 时生效。
+{
+  "openxr": {
+    "pluginName": "OpenXR",
+    "desktop": {
+      "enabled": false
+    },
+    "android": {
+      "enabled": true
+    },
+    "features": []
+  }
+}
