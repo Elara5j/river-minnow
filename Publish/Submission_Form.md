@@ -1,14 +1,12 @@
 # 参赛提交填报备忘（最佳沉浸内容创作 / Unity OpenXR）
 
-## 一、GitHub（先做，VibeLab 必填仓库地址 + Commit ID）
+## 一、GitHub（已完成推送）
 
-1. 浏览器登录 GitHub，新建**公开**仓库（建议名 `river-minnow`，不要勾选初始化 README）。
-2. 仓库建好后把地址发我，我在本机配 remote 并推送（推送时会弹浏览器登录授权）。
-3. 推送完成后，VibeLab 填写：
-   - 仓库地址：`https://github.com/{用户名}/{仓库名}`
-   - 完整 Commit ID：推送后在 `E:\fish` 目录执行 `git rev-parse HEAD`，复制完整 40 位 ID 填入；若之后又改代码，以最新提交为准。
+- 仓库地址：`https://github.com/Elara5j/river-minnow`（公开，SSH 推送）
+- 完整 Commit ID：在 `E:\fish` 目录执行 `git rev-parse HEAD`，复制完整 40 位 ID 填入；若之后又改代码，以最新提交为准。
+- 当前已推送提交：`76d79dfb13b50440bc6e98efae63416e81101fae`
 
-> 私有仓库需在仓库 Settings → Deploy keys 粘贴平台提供的公钥；建议直接用公开仓库，省去这一步。
+> 私有仓库需在仓库 Settings → Deploy keys 粘贴平台提供的公钥；本仓库为公开，无需 Deploy Key。
 
 ## 二、VibeLab 表单（https://developer-cn.picoxr.com/vibelab/myapp ）
 
@@ -47,7 +45,7 @@
 |---|---|
 | 手机号 | 报名时填写的 11 位手机号 |
 | 作品名称 | 小溪游鱼 River Minnow（须与 VibeLab 完全一致） |
-| 对应 GitHub 链接 | 与 VibeLab 同一仓库地址 |
+| 对应 GitHub 链接 | `https://github.com/Elara5j/river-minnow` |
 | 是否已提交 VibeLab | 是（VibeLab 提交审核通过后再选「是」） |
 
 ## 四、注意事项
