@@ -186,7 +186,7 @@ PICO Space Program 2026 三条赛道与本工程的对应关系（依据官方�
 - [x] 本地 git 仓库已初始化并提交（远程待建）
 
 ### 需手动完成
-- [ ] **GitHub 远程仓库**：新建仓库并推送本地提交；官网表单按 `https://github.com/{用户名}/{仓库名}` 填写；私有仓库需向 PICO 分享 Deploy Key。
+- [x] **GitHub 远程仓库**：已推送公开仓库 `https://github.com/Elara5j/river-minnow`（默认分支 main，SSH 通道）；Commit ID 以 `git rev-parse HEAD` 为准。
 - [ ] **VibeLab 上传**：developer-cn.picoxr.com/vibelab/myapp 新建作品表单，填 GitHub 仓库地址 + 完整 Commit ID、技术栈 Unity、分类 Game、标签、版本号，上传海报 / 截图 / 图标 / 描述；Unity 作品由平台拉取 GitHub 代码做打包验证后再人工审核。作品描述开头必须加「【PICO Space Program 参赛作品】」。
 - [ ] **官网表单**：spaceprogram-cn.picoxr.com 由组长填写手机号、作品名、GitHub 链接、是否已传 VibeLab。
 - [ ] **演示视频**：录一段完整流程（开场 → 收集 / 对话 / 秘密 → 结局），上传到 VibeLab / 表单。
