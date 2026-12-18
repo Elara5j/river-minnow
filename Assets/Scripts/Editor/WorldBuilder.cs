@@ -64,8 +64,8 @@ public static class WorldBuilder
         skyMr.lightProbeUsage = LightProbeUsage.Off;
         skyMr.reflectionProbeUsage = ReflectionProbeUsage.Off;
 
-        BuildTerrain(kit, world);
-        BuildWater(kit, world);
+        var riverbed = BuildTerrain(kit, world);
+        var waterSurface = BuildWater(kit, world);
 
         var props = new GameObject("Props").transform;
         props.SetParent(world, false);
@@ -85,7 +85,8 @@ public static class WorldBuilder
 
         FishPlayer player;
         Camera cam;
-        BuildPlayerAndCamera(kit, world, out player, out cam, out CameraRig cameraRig);
+        var backgroundObjects = new GameObject[] { skyGo, riverbed, waterSurface };
+        BuildPlayerAndCamera(kit, world, backgroundObjects, out player, out cam, out CameraRig cameraRig);
         var hud = BuildHud(player);
         cameraRig.OnPerspectiveChanged += hud.SetPerspective;
         hud.SetPerspective(false);
@@ -614,7 +615,7 @@ public static class WorldBuilder
 
     // ============================ 地形 / 水面 ============================
 
-    static void BuildTerrain(Kit k, Transform world)
+    static GameObject BuildTerrain(Kit k, Transform world)
     {
         var go = new GameObject("Riverbed");
         go.transform.SetParent(world, false);
@@ -629,9 +630,10 @@ public static class WorldBuilder
         var col = go.AddComponent<MeshCollider>();
         col.sharedMesh = k.terrainMesh;
         GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.BatchingStatic);
+        return go;
     }
 
-    static void BuildWater(Kit k, Transform world)
+    static GameObject BuildWater(Kit k, Transform world)
     {
         var go = new GameObject("WaterSurface");
         go.transform.SetParent(world, false);
@@ -643,6 +645,7 @@ public static class WorldBuilder
         mr.receiveShadows = false;
         mr.lightProbeUsage = LightProbeUsage.Off;
         mr.reflectionProbeUsage = ReflectionProbeUsage.Off;
+        return go;
     }
 
     // ============================ 通用摆放 ============================
@@ -1354,7 +1357,7 @@ public static class WorldBuilder
 
     // ============================ 玩家 / 相机 ============================
 
-    static void BuildPlayerAndCamera(Kit k, Transform world, out FishPlayer player, out Camera cam, out CameraRig rig)
+    static void BuildPlayerAndCamera(Kit k, Transform world, GameObject[] backgroundObjects, out FishPlayer player, out Camera cam, out CameraRig rig)
     {
         var go = new GameObject("PlayerFish");
         go.transform.SetParent(world, false);
@@ -1407,6 +1410,12 @@ public static class WorldBuilder
         post.fxMaterial = k.post;
         post.wave = 0.0016f;
         post.vignette = 0.55f;
+
+        // 沉浸 / MR 透显双模式控制器（默认沉浸水底；真机按 README 开启 MR 透显）
+        var mrMode = camGo.AddComponent<MRModeController>();
+        mrMode.cam = cam;
+        mrMode.postFX = post;
+        mrMode.backgroundObjects = backgroundObjects;
 
         player = go.AddComponent<FishPlayer>();
         player.visualRoot = visual.transform;

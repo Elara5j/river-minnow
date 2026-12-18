@@ -88,7 +88,8 @@
   ```
   Unity.exe -batchmode -quit -projectPath E:\fish -executeMethod AutoBuild.BuildAndroid
   ```
-- 应用图标：`Assets/Generated/Textures/AppIcon_1024.png` 为程序生成的占位图，已挂到 Android 主图标槽；正式提交前在 Project Settings → Player → Icons 替换为美术出的 1024×1024 图标。
+- 应用图标：正式美术图 `Assets/Generated/Textures/AppIcon_1024.png`（1024×1024，低多边形银青蓝小鱼），已挂到 Android 主图标槽。
+- 宣传海报：`Publish/Poster_3x4.png`（3:4 竖版，参赛详情页 / 宣传用）。
 - 当前 APK 用 Unity 内置调试签名；上架/正式 Release 需配置自定义 Keystore 签名。
 
 ## 六、脚本结构
@@ -104,6 +105,7 @@
 | Fx | UnderwaterPostFX | 水面波纹 + 暗角后处理 |
 | Game | FishPlayer | 游动、转向、上下潜、体力、键鼠/手柄/XR 输入 |
 | Game | CameraRig | 第一/第三人称相机：第三人称后上方跟随（碰撞拉近）、第一人称鱼眼前置视点，FOV 与模型显隐切换 |
+| Game | MRModeController | 沉浸水底 / MR 透显叠加双模式：关后期与雾、隐藏封闭背景、相机背景透明、反射调用 PICO 透显接口 |
 | Game | ChapterDirector | 章节推进、光屑/秘密/NPC 接线、成就判定、开门、结局 |
 | Game | MemoryShard | 可拾取光屑 |
 | Game | StreamWhisper | 溪声支线旁白气泡，靠近触发、不计入收集 |
@@ -111,6 +113,7 @@
 | Game | NpcTalk | 可对话 NPC / 支线迷途小鱼，靠近按 E 交谈、首次收入相册，标记支线进度 |
 | Game | GateRing | 光门与屏障 |
 | Game | HudController | 标题卡、目标、提示、收集 / 秘密 / 支线计数、成就面板与解锁提示、结局 UI |
+| Game | MRModeController | 沉浸水底 / MR 透显双模式切换：关后期与雾、隐藏背景物体、相机透明、反射调用 PICO 透显接口 |
 | Game | WorldPlan | 章节、光屑 / 溪声 / 秘密 / NPC / 迷途小鱼位置与文案、成就数据 |
 | Editor | WorldBuilder | 一键生成世界场景 |
 | Editor | SceneKit | 网格/材质/纹理落盘 |
@@ -131,6 +134,42 @@
 3. 裸手追踪：已引入 `com.unity.xr.hands`，真机需在手部追踪骨架里挂手部交互组件。
 
 > 说明：当前为最简 XR 方案——相机直接挂在玩家鱼身上，头显追踪由 OpenXR 应用；未搭建标准 XRI 左右手手柄模型，输入走 `InputDevices` 直读，不依赖 XRI 交互层。
+
+## 七-B、MR 透显（混合现实）模式
+
+工程默认是**全沉浸水底**；另提供 **MR 透显叠加模式**：真实环境从透明背景透出，虚拟的鱼、水草、光屑、NPC 叠加在真实空间之上。两套模式可切换，PC 键鼠/手柄路径不受影响。
+
+### 已在工程内落地（`Assets/Scripts/Game/MRModeController.cs`）
+- **双模式**：`Immersive`（沉浸水底，默认）/ `MixedReality`（透显叠加）。PC 运行时按 **M** 预览切换。
+- **MR 模式自动处理**：关闭水下后期与水下雾、隐藏天空穹顶 / 河床 / 水面三个封闭背景物体、相机改为纯黑背景且 Alpha=0（透明通道透出真实环境）、关闭相机 HDR。
+- **透显接口**：通过反射调用 PICO `PassthroughFeature.EnableSeeThroughManual(bool)`；未安装 SDK 的编辑器 / PC 构建会静默降级，不编译报错；应用从后台恢复时在 MR 模式下重新开启透视。
+- **启动模式**：挂在 Main Camera 上的 `MRModeController.startMode` 决定真机启动进入哪种模式；默认 `Immersive`。
+
+### 真机开启 MR 透显（需手动，PC 编辑器看不到真实透视）
+1. **安装 PICO Unity SDK**：Package Manager → `+` → Add package from git URL，填入
+   `https://github.com/Pico-Developer/PICO-Unity-SDK.git?path=/XR#main`
+2. 打开 **Edit → Project Settings → XR Plug-in Management → OpenXR → Feature Groups**，勾选 **OpenXR Passthrough**。
+3. 确认主相机 Clear Flags = Solid Color、Background RGBA 全 0（脚本 MR 模式已处理）；场景内后处理与 HDR 已关闭（脚本 MR 模式已处理）。
+4. **设备要求**：支持彩色透视的 PICO 机型（Neo3 Pro Eye / PICO 4 Pro / PICO 4 Ultra 等），系统版本 5.7.0 及以上；普通 4 / 4E 无透视摄像头，无法开启透显。
+5. 真机验证：真实环境是否透出、虚拟鱼与装饰是否稳定叠加；若接口未命中，检查 SDK 是否安装、Passthrough 勾选是否生效。
+
+### 限制与注意
+- MR 模式下不再是封闭水底，真实房间会作为背景透出；水底河床、水面、穹顶在该模式被隐藏。
+- 完整透显效果只能在支持透视的真机上验证，PC 编辑器 / 普通 PC 包无法看到透视画面。
+
+## 七-C、赛道定位对照（重要）
+
+PICO Space Program 2026 三条赛道与本工程的对应关系（依据官方文档与参赛官网）：
+
+| 赛道 | 技术栈 / 引擎 | 形态 | 本工程是否符合 |
+|---|---|---|---|
+| 最佳 PICO Spatial 空间应用 | Spatial SDK（Kotlin），原生 | 原生空间体验 | 否 |
+| 最佳 Unity 空间应用（Unity Spatial） | **PICO Unity SDK（`com.bytedance.pico.xr` + SpatialAdapter），仅支持 Unity 6000.0 / 6000.3** | 多窗口空间应用，嵌入简单 3D，由 SpatialEngine 统一渲染，MR 叠加 | **否**：本工程为 Unity 2022.3.62、Unity OpenXR 包、Unity 独立渲染的全沉浸 3D 漫游 |
+| 最佳沉浸内容创作 | Unity / Unreal OpenXR SDK，Unity 2022.3.15f1 及以上 | 全沉浸式体验、复杂 3D 场景 / 动画 / 粒子 | **是**：与本工程路线一致 |
+
+- **关键约束**：PICO Spatial 模式只支持 Unity 6000.0 / 6000.3；当前工程在 Unity 2022.3.62，**不能在本工程内直接切换**到 Unity Spatial 模式。
+- **若坚持 Unity 空间应用赛道**：需新建 Unity 6000.3 工程、导入 PICO SDK SpatialAdapter、搭建 Spatial 容器 / 多窗口 / 空间锚点 / MR，再把现有剧情与收集玩法精简迁移；需要 Unity 6 编辑器、SDK 与模拟器 / 真机验证。
+- **当前最省事路线**：保留本作品，按「沉浸内容创作」（OpenXR）赛道提交；现有 APK、10–15 分钟流程、收集 / NPC / 成就、图标与海报可直接使用。
 
 ## 八、备注
 - 网格、材质、纹理全部代码生成，落盘到 `Assets/Generated`，打包不会丢。
