@@ -34,6 +34,32 @@ public static class SceneProof
         Debug.Log("[SceneProof] 预览图输出到 " + Dir);
     }
 
+    [MenuItem("Fish/⑦ 补拍不同视角截图", false, 7)]
+    public static void CaptureExtra()
+    {
+        if (!File.Exists(WorldBuilder.ScenePath))
+        {
+            Debug.LogError("[SceneProof] 找不到主场景，先生成场景");
+            return;
+        }
+
+        EditorSceneManager.OpenScene(WorldBuilder.ScenePath);
+        Directory.CreateDirectory("Publish/Screenshots");
+
+        // 俯视全景：高位斜俯河道与两岸
+        ShotHiRes("shot_07_topdown", new Vector3(0f, 5.5f, 90f), new Vector3(0f, -3f, 90f), 55f);
+        // 第一人称鱼眼：低机位贴近河床朝前游
+        ShotHiRes("shot_08_firstperson", new Vector3(0f, -1.8f, 40f), new Vector3(0f, -1.4f, 70f), 70f);
+        // 侧面中景：乱石滩右侧朝河心横拍，收录两侧鱼群与水草
+        ShotHiRes("shot_09_side", new Vector3(6.5f, -1.6f, 58f), new Vector3(0f, -1.6f, 62f), 55f);
+        // NPC 近景：第三章剧情小鱼「小尾鳊」，相机停在侧前方 4.5 米，完整入镜
+        var npcPos = WorldPlan.NpcPosition(2);
+        ShotHiRes("shot_10_npc", npcPos + new Vector3(4.5f, 0.3f, -2f), npcPos, 40f);
+
+        AssetDatabase.Refresh();
+        Debug.Log("[SceneProof] 不同视角截图输出到 Publish/Screenshots");
+    }
+
     [MenuItem("Fish/⑤ 场景诊断", false, 5)]
     public static void Dump()
     {
@@ -125,6 +151,57 @@ public static class SceneProof
         var rs = Object.FindObjectsOfType<MeshRenderer>();
         foreach (var r in rs)
             if (r.sharedMaterial != null && r.sharedMaterial.name.StartsWith(matName)) r.enabled = on;
+    }
+
+    static void ShotHiRes(string name, Vector3 pos, Vector3 target, float fov)
+    {
+        GameObject go = null;
+        try
+        {
+            go = new GameObject("ProofCamera");
+            var cam = go.AddComponent<Camera>();
+            cam.fieldOfView = fov;
+            cam.nearClipPlane = 0.05f;
+            cam.farClipPlane = 900f;
+            cam.clearFlags = CameraClearFlags.Skybox;
+            cam.allowHDR = false;
+            go.transform.position = pos;
+            go.transform.rotation = Quaternion.LookRotation((target - pos).normalized, Vector3.up);
+
+            var postMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/Generated/Materials/M_PostFX.mat");
+            if (postMat != null)
+            {
+                go.AddComponent<AudioListener>();
+                var post = go.AddComponent<UnderwaterPostFX>();
+                post.fxMaterial = postMat;
+            }
+
+            const int W = 2560, H = 1440;
+            var rt = new RenderTexture(W, H, 24, RenderTextureFormat.ARGB32);
+            cam.targetTexture = rt;
+            cam.Render();
+
+            RenderTexture.active = rt;
+            var tex = new Texture2D(W, H, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, W, H), 0, 0);
+            tex.Apply();
+            RenderTexture.active = null;
+            cam.targetTexture = null;
+
+            File.WriteAllBytes("Publish/Screenshots/" + name + ".jpg", tex.EncodeToJPG(85));
+
+            Object.DestroyImmediate(tex);
+            Object.DestroyImmediate(rt);
+            Debug.Log("[ShotHiRes] " + name + " 完成");
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError("[ShotHiRes] " + name + " 失败：" + e.Message);
+        }
+        finally
+        {
+            if (go != null) Object.DestroyImmediate(go);
+        }
     }
 
     static void Shot(string name, Vector3 pos, Vector3 target, float fov)
