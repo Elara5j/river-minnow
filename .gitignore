@@ -30,6 +30,8 @@ _LegacyScripts/
 Screens/
 unity_build.log
 *.log
+*.bak
+*.backup
 
 # ---- 保留 ----
 # Assets/  Packages/  ProjectSettings/ 源码、资源、XR 清单及其 .meta 全部入库
