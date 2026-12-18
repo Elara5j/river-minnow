@@ -83,14 +83,14 @@
 - 首次打包若报 "OpenXR Settings found in project but not yet loaded"，先执行一次 `AutoBuild.InitXRSettings` 生成 OpenXR 设置资产，再打包（已内置在 BuildWindows 流程中）。
 
 ## 五-B、Android（PICO）打包产物
-- 已出包：`Build\Android\RiverMinnow.apk`（约 42 MB，arm64-v8a，minSdk 26，包名 `com.student.riverminnow`，应用名「小溪游鱼 River Minnow」）。
+- 已出包：`Build\Android\RiverMinnow.apk`（约 42 MB，arm64-v8a，minSdk 26，包名 `com.student.riverminnow`，应用名「小溪游鱼 River Minnow」，**Release 自定义签名**）。
 - 命令行打包：
   ```
   Unity.exe -batchmode -quit -projectPath E:\fish -executeMethod AutoBuild.BuildAndroid
   ```
 - 应用图标：正式美术图 `Assets/Generated/Textures/AppIcon_1024.png`（1024×1024，低多边形银青蓝小鱼），已挂到 Android 主图标槽。
 - 宣传海报：`Publish/Poster_3x4.png`（3:4 竖版，参赛详情页 / 宣传用）。
-- 当前 APK 用 Unity 内置调试签名；上架/正式 Release 需配置自定义 Keystore 签名。
+- APK 已用自定义 Keystore **Release 签名**（证书 CN=RiverMinnow）。Keystore 存工程外 `E:\fish-Secrets\`，密码不随源码入库；**后续所有版本必须沿用同一证书**，并递增 versionCode。
 
 ## 六、脚本结构
 | 目录 | 脚本 | 作用 |
@@ -180,8 +180,8 @@ PICO Space Program 2026 三条赛道与本工程的对应关系（依据官方�
 - [x] 应用图标 `Publish/AppIcon.jpg`（1024×1024，jpg，≤4MB）；工程内挂槽版本 `Assets/Generated/Textures/AppIcon_1024.png`
 - [x] 宣传海报 `Publish/Poster_16x9.jpg`（16:9，2560×1440，jpg，≤5MB，上传用）；竖版备用 `Publish/Poster_3x4.png`
 - [x] 详情截图 `Publish/Screenshots/shot_01~06.jpg`（6 张，16:9，2560×1440，≤5MB）
-- [x] 应用描述 `Publish/Description.md`（975 字符，Markdown，≤1000）
-- [x] Android APK `Build/Android/RiverMinnow.apk`（arm64-v8a，已含新图标与 MR 控制器）
+- [x] 应用描述 `Publish/Description.md`（995 字符，Markdown，≤1000）
+- [x] Android APK `Build/Android/RiverMinnow.apk`（arm64-v8a，Release 签名，已含新图标与 MR 控制器）
 - [x] Windows 可玩包 `Build/Windows/RiverMinnow.exe`（与当前工程一致）
 - [x] 本地 git 仓库已初始化并提交（远程待建）
 
@@ -190,7 +190,7 @@ PICO Space Program 2026 三条赛道与本工程的对应关系（依据官方�
 - [ ] **VibeLab 上传**：developer-cn.picoxr.com/vibelab/myapp 新建作品表单，填 GitHub 仓库地址 + 完整 Commit ID、技术栈 Unity、分类 Game、标签、版本号，上传海报 / 截图 / 图标 / 描述；Unity 作品由平台拉取 GitHub 代码做打包验证后再人工审核。作品描述开头必须加「【PICO Space Program 参赛作品】」。
 - [ ] **官网表单**：spaceprogram-cn.picoxr.com 由组长填写手机号、作品名、GitHub 链接、是否已传 VibeLab。
 - [ ] **演示视频**：录一段完整流程（开场 → 收集 / 对话 / 秘密 → 结局），上传到 VibeLab / 表单。
-- [ ] **Release 签名**：当前 APK 为调试签名；正式提交若要求 Release Keystore，需生成并配置自定义签名后重出包。
+- [x] **Release 签名**：已生成 Keystore 并配置到打包流程，APK 为 Release 签名（见上）。
 - [ ] **真机实测**：连 PICO 设备验证头显转向、手柄游动 / 加速 / 上下潜；必要时安装 PICO Unity Integration SDK 并挂 PICO Loader。
 
 ### 关键时间
