@@ -176,17 +176,18 @@ PICO Space Program 2026 三条赛道与本工程的对应关系（依据官方�
 
 ## 九、参赛提交清单（最佳沉浸内容创作 / OpenXR 赛道）
 
-### 已就绪
-- [x] 应用图标 `Assets/Generated/Textures/AppIcon_1024.png`（1024×1024，已挂 Android 图标槽）
-- [x] 宣传海报 `Publish/Poster_3x4.png`（3:4 竖版）
-- [x] 详情场景截图 `Assets/Proof/shot_01~06.png`（6 张）
+### 已就绪（VibeLab 上传材料，均在 `Publish/`）
+- [x] 应用图标 `Publish/AppIcon.jpg`（1024×1024，jpg，≤4MB）；工程内挂槽版本 `Assets/Generated/Textures/AppIcon_1024.png`
+- [x] 宣传海报 `Publish/Poster_16x9.jpg`（16:9，2560×1440，jpg，≤5MB，上传用）；竖版备用 `Publish/Poster_3x4.png`
+- [x] 详情截图 `Publish/Screenshots/shot_01~06.jpg`（6 张，16:9，2560×1440，≤5MB）
+- [x] 应用描述 `Publish/Description.md`（975 字符，Markdown，≤1000）
 - [x] Android APK `Build/Android/RiverMinnow.apk`（arm64-v8a，已含新图标与 MR 控制器）
 - [x] Windows 可玩包 `Build/Windows/RiverMinnow.exe`（与当前工程一致）
 - [x] 本地 git 仓库已初始化并提交（远程待建）
 
 ### 需手动完成
 - [ ] **GitHub 远程仓库**：新建仓库并推送本地提交；官网表单按 `https://github.com/{用户名}/{仓库名}` 填写；私有仓库需向 PICO 分享 Deploy Key。
-- [ ] **VibeLab 上传**：developer-cn.picoxr.com/vibelab/myapp 上传 APK；作品描述开头必须加「【PICO Space Program 参赛作品】」。
+- [ ] **VibeLab 上传**：developer-cn.picoxr.com/vibelab/myapp 新建作品表单，填 GitHub 仓库地址 + 完整 Commit ID、技术栈 Unity、分类 Game、标签、版本号，上传海报 / 截图 / 图标 / 描述；Unity 作品由平台拉取 GitHub 代码做打包验证后再人工审核。作品描述开头必须加「【PICO Space Program 参赛作品】」。
 - [ ] **官网表单**：spaceprogram-cn.picoxr.com 由组长填写手机号、作品名、GitHub 链接、是否已传 VibeLab。
 - [ ] **演示视频**：录一段完整流程（开场 → 收集 / 对话 / 秘密 → 结局），上传到 VibeLab / 表单。
 - [ ] **Release 签名**：当前 APK 为调试签名；正式提交若要求 Release Keystore，需生成并配置自定义签名后重出包。
