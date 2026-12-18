@@ -4,7 +4,6 @@
 
 - 仓库地址：`https://github.com/Elara5j/river-minnow`（公开，SSH 推送）
 - 完整 Commit ID：在 `E:\fish` 执行 `git rev-parse HEAD`，复制完整 40 位 ID 填入；每次改代码后以最新提交为准。
-- 当前已推送提交：`4f31314a5b9d272e49864e265560f0f11228e68c`（tag `v1.0.0`）
 - 安装包：`releases/RiverMinnow_v1.0.0.apk`（Release 签名，arm64-v8a，minSdk 26，versionCode 1，包名 `com.student.riverminnow`）
   - 网页入口：`https://github.com/Elara5j/river-minnow/blob/main/releases/RiverMinnow_v1.0.0.apk`
   - 直链：`https://raw.githubusercontent.com/Elara5j/river-minnow/main/releases/RiverMinnow_v1.0.0.apk`
