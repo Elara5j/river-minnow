@@ -39,8 +39,7 @@ public static class AutoBuild
         PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
         PlayerSettings.Android.bundleVersionCode = 1;
         PlayerSettings.runInBackground = true;
-        // 未配置自定义签名时使用 Unity 内置调试签名，保证包可直接安装测试
-        PlayerSettings.Android.useCustomKeystore = false;
+        ApplyAndroidSigning();
 
         EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
         Directory.CreateDirectory("Build/Android");
@@ -64,6 +63,33 @@ public static class AutoBuild
 
         Debug.Log("[AutoBuild] Android 构建：" + (report == null ? "null" : report.summary.result.ToString())
                   + " 大小 " + (report == null ? 0 : report.summary.totalSize));
+    }
+
+    /// <summary>
+    /// 从工程外配置文件读取 Release 签名信息。配置文件不在工程目录内，不随源码入库；
+    /// 找不到配置时回退调试签名，保证本地测试可安装。
+    /// </summary>
+    static void ApplyAndroidSigning()
+    {
+        var cfg = Path.Combine("E:/fish-Secrets", "sign-config.properties");
+        if (!File.Exists(cfg))
+        {
+            PlayerSettings.Android.useCustomKeystore = false;
+            Debug.LogWarning("[AutoBuild] 未找到签名配置，使用调试签名打包。");
+            return;
+        }
+
+        var map = File.ReadAllLines(cfg)
+            .Select(l => l.Split('='))
+            .Where(p => p.Length == 2)
+            .ToDictionary(p => p[0].Trim(), p => p[1].Trim());
+
+        PlayerSettings.Android.useCustomKeystore = true;
+        PlayerSettings.Android.keystoreName = map["keystore"];
+        PlayerSettings.Android.keystorePass = map["storepass"];
+        PlayerSettings.Android.keyaliasName = map["alias"];
+        PlayerSettings.Android.keyaliasPass = map["keypass"];
+        Debug.Log("[AutoBuild] 已启用 Release 自定义签名：" + map["keystore"]);
     }
 
     /// <summary>打包 Windows 可执行文件（编辑器里也可用菜单 Fish/③）。</summary>
