@@ -82,6 +82,15 @@
   ```
 - 首次打包若报 "OpenXR Settings found in project but not yet loaded"，先执行一次 `AutoBuild.InitXRSettings` 生成 OpenXR 设置资产，再打包（已内置在 BuildWindows 流程中）。
 
+## 五-B、Android（PICO）打包产物
+- 已出包：`Build\Android\RiverMinnow.apk`（约 40 MB，arm64-v8a，minSdk 26，包名 `com.student.riverminnow`，应用名「小溪游鱼 River Minnow」）。
+- 命令行打包：
+  ```
+  Unity.exe -batchmode -quit -projectPath E:\fish -executeMethod AutoBuild.BuildAndroid
+  ```
+- 应用图标：`Assets/Generated/Textures/AppIcon_1024.png` 为程序生成的占位图，已挂到 Android 主图标槽；正式提交前在 Project Settings → Player → Icons 替换为美术出的 1024×1024 图标。
+- 当前 APK 用 Unity 内置调试签名；上架/正式 Release 需配置自定义 Keystore 签名。
+
 ## 六、脚本结构
 | 目录 | 脚本 | 作用 |
 |---|---|---|
@@ -116,11 +125,10 @@
 - **Android PlayerSettings**：包名 `com.student.riverminnow`、Min SDK 26、ARM64、IL2CPP、后台运行。
 - **手柄输入**：`FishPlayer.ReadXRMove` 读取左右手设备——左手柄摇杆游动，扳机加速，A 上浮 / B 下潜；视角由头显转向决定。PC 键鼠与手柄路径为独立分支，未改动。
 
-### 真机出包剩余步骤（需在 Unity 编辑器内完成）
-1. 切平台到 **Android**：File → Build Settings → Android → Switch Platform（首次需装 Android 模块与 NDK/JDK）。
-2. 头显开启开发者模式、USB 连电脑，File → Build Settings → Build，生成 APK 安装到 PICO 4 / 4E。
-3. 真机实测：头显转向、左手柄游动/加速/上下潜是否正常；若 Oculus Touch 兼容 Profile 识别不到手柄，再安装 PICO Unity Integration SDK 并在 XR Plug-in Management 里挂 PICO Loader。
-4. 裸手追踪：已引入 `com.unity.xr.hands`，真机需在手部追踪骨架里挂手部交互组件。
+### 真机剩余步骤
+1. APK 已在本机出包（`Build\Android\RiverMinnow.apk`）；头显开启开发者模式、USB 连电脑，安装到 PICO 4 / 4E 实测。
+2. 真机实测：头显转向、左手柄游动/加速/上下潜是否正常；若 Oculus Touch 兼容 Profile 识别不到手柄，再安装 PICO Unity Integration SDK 并在 XR Plug-in Management 里挂 PICO Loader。
+3. 裸手追踪：已引入 `com.unity.xr.hands`，真机需在手部追踪骨架里挂手部交互组件。
 
 > 说明：当前为最简 XR 方案——相机直接挂在玩家鱼身上，头显追踪由 OpenXR 应用；未搭建标准 XRI 左右手手柄模型，输入走 `InputDevices` 直读，不依赖 XRI 交互层。
 
