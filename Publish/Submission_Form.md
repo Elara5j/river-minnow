@@ -1,0 +1,55 @@
+# 参赛提交填报备忘（最佳沉浸内容创作 / Unity OpenXR）
+
+## 一、GitHub（先做，VibeLab 必填仓库地址 + Commit ID）
+
+1. 浏览器登录 GitHub，新建**公开**仓库（建议名 `river-minnow`，不要勾选初始化 README）。
+2. 仓库建好后把地址发我，我在本机配 remote 并推送（推送时会弹浏览器登录授权）。
+3. 推送完成后，VibeLab 填写：
+   - 仓库地址：`https://github.com/{用户名}/{仓库名}`
+   - 完整 Commit ID：`01ec1fac78a5fb9d010241158a82eb4516fd7125`（推送后若有新提交，以最新 `git rev-parse HEAD` 为准）
+
+> 私有仓库需在仓库 Settings → Deploy keys 粘贴平台提供的公钥；建议直接用公开仓库，省去这一步。
+
+## 二、VibeLab 表单（https://developer-cn.picoxr.com/vibelab/myapp ）
+
+| 字段 | 填写内容 |
+|---|---|
+| 作品名称 | 小溪游鱼 River Minnow |
+| 一句话简介 | 治愈系水底 3D 漫游，扮演小鱼溯溪五段溪流，收集光屑、探寻秘密、与特色小鱼对话并解锁成就，约十到十五分钟。 |
+| 应用简介 | 复制 `Publish/Description.md` 全文（开头已含参赛标记「【PICO Space Program 参赛作品】」） |
+| GitHub 仓库地址 | 见上方第一步 |
+| GitHub Commit ID | 见上方第一步 |
+| 仓库可见性 | 公开 |
+| 技术栈 | Unity |
+| 内容分类 | 游戏 |
+| 特性标签 | 支持手柄（可再加「混合现实」） |
+| 版本名称 | V1.0.0 |
+| 版本说明 | 首版参赛作品。五章溪流漫游：溪源初醒、石涧逆流、深潭微光、沉木旧梦、汇流归海；收集 35 片光屑、20 处溪声、15 个隐藏秘密；5 条剧情 NPC 小鱼对话、3 只支线迷途小鱼归队；9 项成就；支持第一/第三人称切换；PC 键鼠、手柄与 PICO 头显均可操作。 |
+| AI IDE / 创作工具 | Trae CLI |
+| 主要 AI 模型 | 按实际所用模型选择；无对应项可自定义输入 |
+
+### 上传素材（本地路径，均在 `E:\fish\Publish\`）
+
+| 物料 | 文件 | 规格 |
+|---|---|---|
+| 作品图标 | `AppIcon.jpg` | 1024×1024，jpg |
+| 宣传海报（必填） | `Poster_16x9.jpg` | 16:9，2560×1440，jpg |
+| 详情截图（必填） | `Screenshots\shot_01_shallow.jpg` ~ `shot_06_gate.jpg`（6 张） | 16:9，2560×1440 |
+| 详情视频（选填） | 暂无；如需可录开场→收集/对话/秘密→结局片段，mp4 ≤500MB | 1080p/1440p |
+
+### APK
+- 本机已出 Release 签名包：`Build\Android\RiverMinnow.apk`（40.2 MB，arm64-v8a，minSdk 26，versionCode 1，包名 `com.student.riverminnow`）。
+- Unity 作品由平台拉 GitHub 代码做打包校验；若表单要求单独上传安装包，再传此 APK。
+
+## 三、官网表单（https://spaceprogram-cn.picoxr.com ，组长一人填）
+
+| 字段 | 填写内容 |
+|---|---|
+| 手机号 | 报名时填写的 11 位手机号 |
+| 作品名称 | 小溪游鱼 River Minnow（须与 VibeLab 完全一致） |
+| 对应 GitHub 链接 | 与 VibeLab 同一仓库地址 |
+| 是否已提交 VibeLab | 是（VibeLab 提交审核通过后再选「是」） |
+
+## 四、注意事项
+- 截止 **12 月 19 日 09:00**，之后锁定版本；后续若改代码，要递增 versionCode 并沿用同一 Release 证书。
+- 提交顺序：先 VibeLab 上传并提交审核，再回官网表单确认；只填官网不算参赛完成。
